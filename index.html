@@ -704,9 +704,41 @@ function bell(notes,gap){const sr=22050,step=Math.round(gap*sr),tail=Math.round(
   for(let i=0;i<len;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,buf[i]*.45))*32767,true);
   return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
 const T=(f,k)=>f*Math.pow(2,k/12);
+// 경쾌한 정답음: 통통 튀는 마림바 + 반짝이
+function jingle(notes){const sr=22050,len=Math.round((Math.max(...notes.map(n=>n[1]+n[2]))+.35)*sr),b=new ArrayBuffer(44+len*2),v=new DataView(b),buf=new Float32Array(len);
+  notes.forEach(([f,t0,d,a])=>{const st=Math.round(t0*sr),L=Math.round((d+.3)*sr),k=f>1800?14:7/Math.max(d,.08)*.35;
+    for(let i=0;i<L&&st+i<len;i++){const t=i/sr,e=Math.exp(-t*k)*Math.min(1,i/60),ph=2*Math.PI*f*t;
+      buf[st+i]+=a*e*(Math.sin(ph)+.45*Math.exp(-t*30)*Math.sin(4*ph)+.18*Math.sin(2*ph)+.1*Math.sign(Math.sin(ph))*Math.exp(-t*20))}});
+  let m=0;for(let i=0;i<len;i++)m=Math.max(m,Math.abs(buf[i]));
+  const w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+len*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,len*2,true);
+  for(let i=0;i<len;i++)v.setInt16(44+i*2,buf[i]/m*.8*32767,true);
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+// 빵빠레: 밝은 브라스 '빠바바밤!'
+function brass(notes){const sr=22050,len=Math.round((Math.max(...notes.map(n=>n[1]+n[2]))+.15)*sr),b=new ArrayBuffer(44+len*2),v=new DataView(b),buf=new Float32Array(len);
+  notes.forEach(([fs,t0,d,a])=>fs.forEach(f=>{const st=Math.round(t0*sr),L=Math.round((d+.12)*sr),nh=Math.min(10,Math.floor(9000/f));
+    for(let i=0;i<L&&st+i<len;i++){const t=i/sr,att=Math.min(1,t/.012),rel=t>d?Math.exp(-(t-d)*35):1,env=att*rel*(1-.25*Math.min(1,t/.25)),br=.55+.45*Math.min(1,t/.04),vib=1+.004*Math.sin(2*Math.PI*6*t)*Math.min(1,t/.15);
+      let x=0;for(let h=1;h<=nh;h++)x+=Math.sin(2*Math.PI*f*h*vib*t)*Math.pow(br,h-1)/h;buf[st+i]+=a*env*x}}));
+  let m=0;for(let i=0;i<len;i++)m=Math.max(m,Math.abs(buf[i]));
+  const w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+len*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,len*2,true);
+  for(let i=0;i<len;i++)v.setInt16(44+i*2,buf[i]/m*.8*32767,true);
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+const FF=k=>[[[T(784,k)],0,.06,.8],[[T(784,k)],.09,.06,.8],[[T(784,k)],.18,.06,.8],[[T(1047,k),T(1319,k),T(1568,k)],.27,.33,.75]];
+// 정답음 M1: 실로폰 '딩동댕' + 부드러운 빵빠레 (k=반음 올림, 연속 정답마다 높아짐)
+function m1(k){const sr=22050,q=Math.pow(2,k/12),buf=new Float32Array(Math.round(.85*sr));
+  const HORN=[[1,1,4],[2,.45,5],[3,.2,6],[4,.08,8]],HS=HORN.map(([r,x,d])=>[r,x,d*.6]),GLK=[[1,1,5],[2.76,.35,12],[5.4,.15,20],[2,.2,8]];
+  const note=(f,t0,a,parts,att=.004)=>{f*=q;const st=Math.round(t0*sr);for(let i=0;st+i<buf.length;i++){const t=i/sr;if(t>1.5)break;const A=Math.min(1,t/att);let x=0;for(const [r,pa,dk] of parts)x+=pa*Math.exp(-t*dk)*Math.sin(2*Math.PI*f*r*t);buf[st+i]+=a*A*x}};
+  [[523,0],[659,.09],[784,.18]].forEach(([f,t])=>note(f,t,.5,HORN,.015));[1047,1319,1568].forEach(f=>note(f,.27,.375,HS,.02));
+  [[1047,0],[1319,.09],[1568,.18]].forEach(([f,t])=>note(f,t,.8,GLK));note(2093,.27,.9,GLK);
+  let m=0;for(const x of buf)m=Math.max(m,Math.abs(x));const len=buf.length,b=new ArrayBuffer(44+len*2),v=new DataView(b);
+  const w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+len*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,len*2,true);
+  for(let i=0;i<len;i++)v.setInt16(44+i*2,Math.round(buf[i]/m*.75*32767),true);
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+const JG=k=>[[T(784,k),0,.07,.8],[T(1047,k),.07,.07,.85],[T(1319,k),.14,.07,.85],[T(1568,k),.21,.32,1],[T(3136,k),.24,.05,.18],[T(3951,k),.31,.06,.14]];
 const SFX={tick:wav([[1250,.035,1]]),buzz:bell([[392,.12],[311,.3]],.16),beep:wav([[1600,.09,1]]),
-  win0:bell([[523,.1],[659,.1],[784,.3]],.09),win1:bell([[T(523,2),.1],[T(659,2),.1],[T(784,2),.3]],.085),
-  win2:bell([[T(523,4),.1],[T(659,4),.1],[T(784,4),.1],[T(1047,4),.35]],.08),win3:bell([[T(523,7),.1],[T(659,7),.1],[T(784,7),.1],[T(1047,7),.4]],.075),
+  win0:m1(0),win1:m1(2),win2:m1(4),win3:m1(5),
   fanfare:bell([[523,.12],[659,.12],[784,.12],[1047,.2],[784,.12],[1047,.6]],.14)};
 const AU={};for(const k in SFX){AU[k]=new Audio(SFX[k]);AU[k].preload='auto'}
 let unlocked=false;
