@@ -478,9 +478,9 @@ textarea{width:100%;font:16px Pretendard,sans-serif;border:2px solid var(--line)
         <button data-v="4" aria-pressed="true"><b>4가지</b><span>빨강 · 파랑 · 노랑 · 초록</span></button>
         <button data-v="6" aria-pressed="false"><b>6가지</b><span>주황 · 분홍을 더해요</span></button>
       </div></div>
-    <div class="opt"><h3><i>5</i>입력 방식</h3><p class="why">카드를 휴대폰에 찍을지, 화면을 누를지 골라요</p>
+    <div class="opt"><h3><i>5</i>입력 방식</h3><p class="why">카드를 기기에 찍을지, 화면을 누를지 골라요</p>
       <div class="seg" id="bIn">
-        <button data-v="nfc" aria-pressed="true"><b>카드 찍기 (NFC 흉내)</b><span>잡은 카드를 휴대폰에 '삑'</span></button>
+        <button data-v="nfc" aria-pressed="true"><b>카드 찍기 (NFC)</b><span>잡은 카드를 휴대폰·태블릿에 '삑'</span></button>
         <button data-v="pad" aria-pressed="false"><b>큰 버튼 누르기</b><span>먼저 잡은 사람이 화면의 색을 눌러요</span></button>
       </div></div>
     <div style="margin-top:28px;text-align:center"><button class="btn big" id="bStart">대결 시작!</button></div>
@@ -551,9 +551,9 @@ textarea{width:100%;font:16px Pretendard,sans-serif;border:2px solid var(--line)
     <div class="pad" id="pad"></div>
     <button class="clapBtn" id="clapBtn" type="button" hidden>👏 박수!<small>초록이 불렸을 때만</small></button>
     <div class="nfc" id="nfc">
-      <div class="phone" id="phone"><div><div class="ring"></div><div id="phoneTxt">카드를<br>휴대폰에 대세요</div></div></div>
+      <div class="phone" id="phone"><div><div class="ring"></div><div id="phoneTxt">카드를<br>기기에 대세요</div></div></div>
       <div class="cards" id="cards"></div>
-      <p class="small">행사장에서는 카드를 누르면 휴대폰에 찍은 것으로 처리합니다.</p>
+      <p class="small">실물 카드가 없으면 화면의 카드를 눌러도 찍은 것으로 처리돼요.</p>
     </div>
   </div>
 
@@ -794,7 +794,7 @@ function next(){
   else{$('qn').textContent=(G.i+1)+' / '+G.n;$('progBar').style.width=(G.i/G.n*100)+'%'}
   $('pad').classList.remove('wait','go');
   document.querySelectorAll('#pad button').forEach(b=>b.classList.remove('dim','hit'));
-  $('phoneTxt').innerHTML='카드를<br>휴대폰에 대세요';
+  $('phoneTxt').innerHTML='카드를<br>기기에 대세요';
   const lv=G.lv;
   if(lv===2){
     const seq=[];for(let j=0;j<G.len;j++)seq.push(pick(seq[j-1]));
@@ -1082,7 +1082,7 @@ function cardHit(k){if(!B||B.lock||!C.some(c=>c.k===k))return false;
 let nfcAbort=null;
 function bNfcStart(){if(!('NDEFReader' in window)||nfcAbort)return;
   try{nfcAbort=new AbortController();const r=new NDEFReader();
-    r.scan({signal:nfcAbort.signal}).then(()=>toast('카드를 휴대폰 뒷면에 대면 바로 읽혀요')).catch(()=>{nfcAbort=null});
+    r.scan({signal:nfcAbort.signal}).then(()=>toast('카드를 기기 뒷면에 대면 바로 읽혀요')).catch(()=>{nfcAbort=null});
     r.onreading=ev=>{for(const rec of ev.message.records){let k=null;try{const t=new TextDecoder().decode(rec.data);
       if(rec.recordType==='url'||rec.recordType==='absolute-url')k=new URL(t).searchParams.get('card');else if(rec.recordType==='text')k=t.trim().toLowerCase()}catch(e){}
       if(k&&cardHit(k))break}}}catch(e){nfcAbort=null}}
