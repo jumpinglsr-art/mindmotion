@@ -7,8 +7,8 @@
 <meta property="og:title" content="마인드모션 체험 프로토타입">
 <meta property="og:type" content="website">
 <meta property="og:image" content="og.png">
-<meta name="description" content="컬러 스텝 &amp; 캐치를 지금 바로 도전해 보세요.">
-<meta property="og:description" content="컬러 스텝 &amp; 캐치를 지금 바로 도전해 보세요.">
+<meta name="description" content="대결하면 재미가 2배! 지금 바로 도전해 보세요">
+<meta property="og:description" content="대결하면 재미가 2배! 지금 바로 도전해 보세요">
 <meta name="claude:search" content="태블릿이나 휴대폰에서 체험하는 색깔 반응 게임과 보호자용 리포트 앱 프로토타입입니다. 앱이 색깔을 불러주면 큰 색 버튼을 누르거나 카드를 휴대폰에 찍는 흉내를 내고, 정답과 반응 시간이 저장됩니다. 보호자 화면에서는 기록 추이 그래프, 하루 컨디션 버튼 기록, 진료 전에 보는 한 장 요약을 볼 수 있습니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,8 +31,9 @@ h1,h2,h3{line-height:1.15;margin:0}
 .logo{font-weight:800;font-size:19px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
 .dots{display:inline-grid;grid-template-columns:repeat(2,9px);gap:3px}.dots i{width:9px;height:9px;border-radius:50%}
 .nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-.nav button{padding:8px 14px;border-radius:999px;font-weight:600;color:var(--mute)}
-.nav button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.top a.logo,.top a.logo:visited{color:inherit;text-decoration:none;cursor:pointer}
+.nav button,.nav a{padding:8px 14px;border-radius:999px;font-weight:600;color:var(--mute);text-decoration:none;display:inline-block}
+.nav button[aria-current=true],.nav a[aria-current=true]{background:var(--ink);color:var(--bg)}
 .view{display:none}.view.on{display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;font-weight:700;background:var(--brand);color:#fff;font-size:17px}
 .btn.ghost{background:var(--zone);color:var(--ink)}
@@ -256,7 +257,7 @@ textarea{width:100%;font:16px Pretendard,sans-serif;border:2px solid var(--line)
 .flow,.grid3,.games{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.band{padding:40px 0}
 .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .kpis div{padding:12px 8px}
-.nav button{padding:8px 10px;font-size:14px}
+.nav button,.nav a{padding:8px 10px;font-size:14px}
 .logo span{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -282,7 +283,7 @@ textarea{width:100%;font:16px Pretendard,sans-serif;border:2px solid var(--line)
 #home .btn.ghost{background:transparent;color:#F4F4F0;box-shadow:inset 0 0 0 2px #F4F4F0}
 #home .btn.ghost:hover{background:#1f1f22}
 #home .band.ink .btn{background:#0B0B0C!important;color:#F2774F!important}
-.top{background:#0B0B0C;border-color:#222;color:#F4F4F0}.top .small{color:#A9A9A3}.nav button{color:#A9A9A3}.nav button[aria-current=true]{background:#F2774F;color:#0B0B0C}
+.top{background:#0B0B0C;border-color:#222;color:#F4F4F0}.top .small{color:#A9A9A3}.nav button,.nav a{color:#A9A9A3}.nav button[aria-current=true],.nav a[aria-current=true]{background:#F2774F;color:#0B0B0C}
 #home .kick span:nth-child(1){background:var(--lime)!important;color:#0B0B0C}
 #home .kick span:nth-child(2){background:#F4F4F0!important;color:#0B0B0C}
 #home .kick span:nth-child(3){background:transparent!important;color:var(--lime);box-shadow:inset 0 0 0 2px var(--lime)}
@@ -331,11 +332,11 @@ textarea{width:100%;font:16px Pretendard,sans-serif;border:2px solid var(--line)
 </head>
 <body>
 <header class="top">
-  <div class="logo"><svg class="mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="23" cy="7" r="4.6" fill="#F2774F"/><path d="M13 12h9l-7 17H6z" fill="#F2774F"/><path d="M4 12h6l-5 12H0z" fill="#F2774F" opacity=".45"/><path d="M20 19h6l-4 10h-6z" fill="currentColor" opacity=".9"/></svg>마인드모션<span class="small" style="font-weight:500">체험 프로토타입</span></div>
+  <a class="logo" href="#home" data-nav="home" aria-label="마인드모션 소개로 가기"><svg class="mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="23" cy="7" r="4.6" fill="#F2774F"/><path d="M13 12h9l-7 17H6z" fill="#F2774F"/><path d="M4 12h6l-5 12H0z" fill="#F2774F" opacity=".45"/><path d="M20 19h6l-4 10h-6z" fill="currentColor" opacity=".9"/></svg>마인드모션<span class="small" style="font-weight:500">체험 프로토타입</span></a>
   <nav class="nav">
-    <button data-go="home">소개</button>
-    <button data-go="play">게임 체험</button>
-    <button data-go="guard">데이터 리포트</button>
+    <a href="#home" data-nav="home">소개</a>
+    <a href="#play" data-nav="play">게임 체험</a>
+    <a href="#guard" data-nav="guard">데이터 리포트</a>
   </nav>
 </header>
 
@@ -462,7 +463,7 @@ textarea{width:100%;font:16px Pretendard,sans-serif;border:2px solid var(--line)
         <button data-v="grab" aria-pressed="true"><em>⚡ 순발력</em><b>먼저 잡기</b><span>부르는 색 카드를 먼저 잡아 찍어요</span></button>
         <button data-v="st" aria-pressed="false"><em>🦶 몸 + 🧠 머리</em><b>🦶✋ 손발 척척</b><span>"발은 빨강, 손은 파랑!" 발은 원마커, 손은 카드</span></button>
       </div>
-      <div class="sttip" id="stTip" hidden><b>🦶 준비해 주세요</b>바닥에 6가지 색 원마커(빨강·주황·노랑·파랑·보라·초록)를 한 걸음 간격으로 깔고, 카드는 허리 높이 테이블에 펼쳐 두세요. 뛰지 말고 걸어서 밟아요. 밟은 색이 맞는지는 다 함께 확인해요.</div></div>
+      <div class="sttip" id="stTip" hidden><b>🦶 준비해 주세요</b>바닥에 6가지 색 원마커(빨강·주황·노랑·파랑·초록·분홍)를 한 걸음 간격으로 깔고, 카드는 허리 높이 테이블에 펼쳐 두세요. 뛰지 말고 걸어서 밟아요. 밟은 색이 맞는지는 다 함께 확인해요.</div></div>
     <div class="opt"><h3><i>2</i>참가자</h3><p class="why">예: 번개손, 달리는 할머니, 막내 왕자. 닉네임 옆 동물로 서로 구분해요 (2~6명)</p>
       <div class="plist" id="plist"></div>
       <button class="btn ghost" id="addP" style="margin-top:10px">+ 참가자 추가</button></div>
@@ -475,7 +476,7 @@ textarea{width:100%;font:16px Pretendard,sans-serif;border:2px solid var(--line)
     <div class="opt"><h3><i>4</i>색깔 수</h3><p class="why">색이 많을수록 카드를 찾기 어려워요</p>
       <div class="seg" id="bNc">
         <button data-v="4" aria-pressed="true"><b>4가지</b><span>빨강 · 파랑 · 노랑 · 초록</span></button>
-        <button data-v="6" aria-pressed="false"><b>6가지</b><span>주황 · 보라를 더해요</span></button>
+        <button data-v="6" aria-pressed="false"><b>6가지</b><span>주황 · 분홍을 더해요</span></button>
       </div></div>
     <div class="opt"><h3><i>5</i>입력 방식</h3><p class="why">카드를 휴대폰에 찍을지, 화면을 누를지 골라요</p>
       <div class="seg" id="bIn">
@@ -496,6 +497,11 @@ textarea{width:100%;font:16px Pretendard,sans-serif;border:2px solid var(--line)
       </ul>
       <div class="sbtn"><button class="btn ghost" id="sndTest" type="button">🔊 소리 들어보기</button><button class="btn" id="sndOk" type="button">확인했어요</button></div>
     </div>
+  </div>
+
+  <div class="sndpop" id="cardPop" hidden role="dialog" aria-modal="true" aria-labelledby="cardPopT">
+    <div class="sbox"><div class="sic" aria-hidden="true">📲</div><h3 id="cardPopT">삑!</h3><p>대결을 이어서 할게요.<br>확인을 누르면 채점해요.</p>
+      <div class="sbtn"><button class="btn" id="cardPopOk" type="button">확인</button></div></div>
   </div>
 
   <div class="pick" id="pick" hidden>
@@ -674,13 +680,14 @@ const SCR=['modeSel','bset','setup','result','bres'];
 function scr(id){SCR.forEach(k=>{const e=document.getElementById(k);if(e)e.hidden=k!==id});const st=document.getElementById('stage');if(st)st.classList.toggle('on',id==='stage');window.scrollTo(0,0)}
 const ui={view:'home',tab:'rep'};
 function go(v){ui.view=v;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id===v));
-  document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));
-  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
+  document.querySelectorAll('.nav a').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===v));
+  if(location.hash!=='#'+v)location.hash=v;
   if(v==='guard')renderGuard();if(v==='play'&&!G&&!B)scr('modeSel');window.scrollTo(0,0)}
 function tab(t){ui.tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));
   if(t==='rep')drawChart();if(t==='doc')renderDoc();if(t==='log')renderLog()}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){stopGame();go(g.dataset.go)}
+document.addEventListener('click',e=>{const n=e.target.closest('a[data-nav]');if(n&&location.hash==='#'+n.dataset.nav){e.preventDefault();stopGame();go(n.dataset.nav)}
+  const g=e.target.closest('[data-go]');if(g){stopGame();go(g.dataset.go)}
   const t=e.target.closest('[data-tab]');if(t)tab(t.dataset.tab)});
 
 // 소리
@@ -869,7 +876,7 @@ $('cards').addEventListener('click',e=>{const b=e.target.closest('button');if(b&
   b.classList.add('fly');const ph=$('phone');ph.classList.add('beep');$('phoneTxt').innerHTML='삑!<br>'+C.find(c=>c.k===b.dataset.k).n+' 카드';
   tone();setTimeout(()=>{b.classList.remove('fly');ph.classList.remove('beep')},350);
   G?answer(b.dataset.k):bAnswer(b.dataset.k)});
-function stopGame(to){const wasB=!!B;$('rbar').hidden=$('clapBtn').hidden=true;$('pad').classList.remove('wait','go');if(G){clearTimeout(G.to);clearInterval(G.iv);G.timers.forEach(clearTimeout);$('progBar').style.background=''}G=null;if(B){clearTimeout(B.to);B.timers.forEach(clearTimeout)}B=null;try{speechSynthesis.cancel()}catch(e){}
+function stopGame(to){const wasB=!!B;try{localStorage.removeItem('mm-battle')}catch(e){}if(window.bNfcStop)bNfcStop();$('rbar').hidden=$('clapBtn').hidden=true;$('pad').classList.remove('wait','go');if(G){clearTimeout(G.to);clearInterval(G.iv);G.timers.forEach(clearTimeout);$('progBar').style.background=''}G=null;if(B){clearTimeout(B.to);B.timers.forEach(clearTimeout)}B=null;try{speechSynthesis.cancel()}catch(e){}
   $('pick').hidden=true;$('fb').classList.remove('on');scr(typeof to==='string'?to:(wasB?'bset':'setup'))}
 $('startBtn').addEventListener('click',startGame);
 if($('testBtn'))$('testBtn').addEventListener('click',()=>{unlock();ding(3);const v=opt.vo;opt.vo='on';say('파란색!','blue');opt.vo=v});
@@ -1046,6 +1053,7 @@ $('copyDoc').addEventListener('click',async()=>{try{await navigator.clipboard.wr
 // 다 함께 대결
 {
 const ANI=['🐯','🐰','🐻','🦊','🐼','🐶'];
+const BC6=['red','orange','yellow','blue','green','pink'].map(k=>C.find(c=>c.k===k));
 const bopt={g:'grab',n:'10',nc:'4',inp:'nfc'};
 let P=[{e:'🐯',n:''},{e:'🐰',n:''}];
 [['bG','g'],['bN','n'],['bNc','nc'],['bIn','inp']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bopt[k]=b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(k==='g'){const st=bopt.g==='st';$('stTip').hidden=!st;$('bNwhy').textContent=st?'한 판에 밟을 색과 터치할 색을 하나씩 불러요':'한 판에 색 하나를 불러요'}}));
@@ -1064,12 +1072,48 @@ $('goSolo').addEventListener('click',()=>sndGate('setup'));
 $('goBattle').addEventListener('click',()=>sndGate('bset'));
 const nm=p=>p.n.trim()||p.ph;
 function board(){const mx=Math.max(...B.pl.map(p=>p.s));$('hint').innerHTML='<span class="board">'+B.pl.map(p=>`<span class="${p.s&&p.s===mx?'lead':''}">${p.e} ${esc(nm(p))} ${p.s}</span>`).join('')+'</span>'}
+// 실물 NFC 카드: 카드에는 ...?card=red 같은 주소가 들어 있음
+const BKEY='mm-battle',CARDK=['red','orange','yellow','blue','green','pink'];
+function bSave(){try{if(!B){localStorage.removeItem(BKEY);return}
+  localStorage.setItem(BKEY,JSON.stringify({pl:B.pl,i:B.i,n:B.n,st:B.st,tgt:B.tgt&&B.tgt.k,foot:B.foot&&B.foot.k,nc:bopt.nc,inp:bopt.inp,g:bopt.g,open:!B.lock,ts:Date.now()}))}catch(e){}}
+function cardHit(k){if(!B||B.lock||!C.some(c=>c.k===k))return false;
+  const ph=$('phone');ph.classList.add('beep');$('phoneTxt').innerHTML='삑!<br>'+C.find(c=>c.k===k).n+' 카드';tone();setTimeout(()=>ph.classList.remove('beep'),350);
+  lastBtn=ph;bAnswer(k);return true}
+let nfcAbort=null;
+function bNfcStart(){if(!('NDEFReader' in window)||nfcAbort)return;
+  try{nfcAbort=new AbortController();const r=new NDEFReader();
+    r.scan({signal:nfcAbort.signal}).then(()=>toast('카드를 휴대폰 뒷면에 대면 바로 읽혀요')).catch(()=>{nfcAbort=null});
+    r.onreading=ev=>{for(const rec of ev.message.records){let k=null;try{const t=new TextDecoder().decode(rec.data);
+      if(rec.recordType==='url'||rec.recordType==='absolute-url')k=new URL(t).searchParams.get('card');else if(rec.recordType==='text')k=t.trim().toLowerCase()}catch(e){}
+      if(k&&cardHit(k))break}}}catch(e){nfcAbort=null}}
+window.bNfcStop=function(){if(nfcAbort){try{nfcAbort.abort()}catch(e){}nfcAbort=null}};
+// 다른 탭에서 카드 주소가 열리면 이 탭이 받아서 채점
+addEventListener('storage',e=>{if(e.key!=='mm-card'||!e.newValue)return;let d;try{d=JSON.parse(e.newValue)}catch(err){return}
+  if(Date.now()-d.ts<5000&&B&&!B.lock&&cardHit(d.k)){try{localStorage.setItem('mm-card-ack',String(d.ts))}catch(err){}}});
+// 이 탭이 카드 주소로 열렸을 때: 원래 탭이 받으면 안내만, 아니면 저장된 대결을 이어서 채점
+window.cardOpen=function(k){const ts=Date.now();let acked=false;
+  try{localStorage.setItem('mm-card',JSON.stringify({k,ts}))}catch(e){}
+  const onAck=e=>{if(e.key==='mm-card-ack'&&e.newValue===String(ts))acked=true};addEventListener('storage',onAck);
+  setTimeout(()=>{removeEventListener('storage',onAck);
+    if(acked){go('play');W('');toast(C.find(c=>c.k===k).n+' 카드를 보냈어요. 원래 화면으로 돌아가세요');return}
+    let d=null;try{d=JSON.parse(localStorage.getItem(BKEY)||'null')}catch(e){}
+    if(!d||!d.open||Date.now()-d.ts>20*60e3){go('play');toast('삑! '+C.find(c=>c.k===k).n+' 카드. 대결을 시작하면 카드로 답할 수 있어요');return}
+    Object.assign(bopt,{nc:d.nc,inp:d.inp,g:d.g});
+    B={pl:d.pl,i:d.i,n:d.n,lock:true,timers:[],st:d.st,tgt:C.find(c=>c.k===d.tgt),foot:d.foot?C.find(c=>c.k===d.foot):null};
+    ACT=d.nc==='6'?BC6.slice():C.slice(0,4);layout();go('play');scr('stage');$('hint').classList.remove('rule');
+    $('pad').style.display=bopt.inp==='pad'?'grid':'none';$('nfc').style.display=bopt.inp==='nfc'?'flex':'none';
+    $('score').textContent='';board();$('qn').textContent=(B.i+1)+' / '+B.n+'판';$('progBar').style.width=(B.i/B.n*100)+'%';
+    $('pickT').textContent=B.st?'누가 먼저 해냈나요?':'누가 먼저 잡았나요?';
+    const t=B.tgt,f=B.foot;if(B.st&&f)W(`<span class="stw"><span>🦶 <em style="color:${f.c}">${f.n}</em></span><span>✋ <em style="color:${t.c}">${t.n}</em></span></span>`);else W(t.n,t.c);
+    const cp=$('cardPop');$('cardPopT').innerHTML='삑! <b style="color:'+C.find(c=>c.k===k).c+'">'+C.find(c=>c.k===k).n+'</b> 카드';cp.hidden=false;
+    $('cardPopOk').onclick=()=>{unlock();cp.hidden=true;B.lock=false;cardHit(k)}},700)};
 function bStart(){
   unlock();for(const k in VA){const a=VA[k];a.muted=true;const pr=a.play();if(pr&&pr.then)pr.then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})}
   if(G)stopGame('bset');
+  if(bopt.inp==='nfc')bNfcStart();
   B={pl:P.map((p,i)=>({e:p.e,n:p.n,ph:'참가자 '+(i+1),s:0})),i:0,n:+bopt.n,lock:true,timers:[],tgt:null,st:bopt.g==='st'};
   $('pickT').textContent=B.st?'누가 먼저 해냈나요?':'누가 먼저 잡았나요?';$('pickS').textContent=B.st?'발 색도 맞았는지 다 함께 확인하고, 자기 닉네임을 눌러요':'자기 닉네임을 눌러 1점을 가져가세요';
-  ACT=C.slice(0,+bopt.nc);layout();
+  ACT=bopt.nc==='6'?BC6.slice():C.slice(0,4);layout();
   scr('stage');$('hint').classList.remove('rule');
   $('pad').style.display=bopt.inp==='pad'?'grid':'none';$('nfc').style.display=bopt.inp==='nfc'?'flex':'none';
   $('score').textContent='';board();W('준비');
@@ -1084,14 +1128,14 @@ function bNext(){
   document.querySelectorAll('#pad button').forEach(b=>b.classList.remove('dim','hit'));
   $('phoneTxt').innerHTML='먼저 잡은 사람이<br>카드를 찍으세요';
   const t=pick(B.tgt);B.tgt=t;
-  if(B.st){const F6=C.slice(0,6).filter(c=>c!==t);const f=F6[Math.floor(Math.random()*F6.length)];B.foot=f;W(`<span class="stw"><span>🦶 <em style="color:${f.c}">${f.n}</em></span><span>✋ <em style="color:${t.c}">${t.n}</em></span></span>`);say('발은 '+f.n+', 손은 '+t.n+'!');$('phoneTxt').innerHTML='발은 그대로,<br>카드를 찍으세요'}
+  if(B.st){const F6=BC6.filter(c=>c!==t);const f=F6[Math.floor(Math.random()*F6.length)];B.foot=f;W(`<span class="stw"><span>🦶 <em style="color:${f.c}">${f.n}</em></span><span>✋ <em style="color:${t.c}">${t.n}</em></span></span>`);say('발은 '+f.n+', 손은 '+t.n+'!');$('phoneTxt').innerHTML='발은 그대로,<br>카드를 찍으세요'}
   else{W(t.n,t.c);say(t.say+'!',t.k)}
-  B.lock=false;B.to=setTimeout(()=>{if(!B||B.lock)return;B.lock=true;feedback(false,'아무도 못 잡았어요','이번 판은 넘어가요');bAfter(1500)},B.st?13000:10000);
+  B.lock=false;B.to=setTimeout(()=>{if(!B||B.lock)return;B.lock=true;feedback(false,'아무도 못 잡았어요','이번 판은 넘어가요');bAfter(1500)},(B.st?13000:10000)+(bopt.inp==='nfc'?7000:0));bSave();
 }
-function bAfter(ms){B.i++;$('progBar').style.width=(B.i/B.n*100)+'%';B.timers.push(setTimeout(()=>{$('fb').classList.remove('on');bNext()},ms))}
+function bAfter(ms){B.i++;bSave();$('progBar').style.width=(B.i/B.n*100)+'%';B.timers.push(setTimeout(()=>{$('fb').classList.remove('on');bNext()},ms))}
 window.bAnswer=function(k){
   if(!B||B.lock)return;B.lock=true;clearTimeout(B.to);
-  if(k!==B.tgt.k){feedback(false,'무효!',`${C.find(c=>c.k===k).n}이 아니라 ${B.tgt.n}이에요`);document.querySelectorAll('#pad button').forEach(b=>{b.classList.toggle('dim',b.dataset.k!==B.tgt.k);b.classList.toggle('hit',b.dataset.k===B.tgt.k)});return bAfter(1500)}
+  if(k!==B.tgt.k){feedback(false,'오답!',`${C.find(c=>c.k===k).n}이 아니라 ${B.tgt.n}이에요`);document.querySelectorAll('#pad button').forEach(b=>{b.classList.toggle('dim',b.dataset.k!==B.tgt.k);b.classList.toggle('hit',b.dataset.k===B.tgt.k)});return bAfter(1500)}
   ding(2);burst(false);
   $('pnames').innerHTML=B.pl.map((p,i)=>`<button data-p="${i}"><span aria-hidden="true">${p.e}</span>${esc(nm(p))}<small>지금 ${p.s}점</small></button>`).join('');
   $('pick').hidden=false;
@@ -1101,7 +1145,7 @@ $('pnames').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if
 $('pSkip').addEventListener('click',()=>{if(!B)return;$('pick').hidden=true;feedback(false,'무효!','이번 판은 넘어가요');bAfter(1100)});
 function bFinish(){
   const pl=B.pl.slice().sort((a,b)=>b.s-a.s);let r=0,prev=-1;pl.forEach((p,i)=>{if(p.s!==prev){r=i+1;prev=p.s}p.r=r});
-  const n=B.n;B.timers.forEach(clearTimeout);B=null;
+  const n=B.n;B.timers.forEach(clearTimeout);B=null;bSave();bNfcStop();
   scr('bres');
   const M={1:'🥇',2:'🥈',3:'🥉'};
   $('rank').innerHTML=pl.map(p=>`<div class="${p.r===1?'win':''}"><span class="md">${M[p.r]||p.r+'위'}</span><span class="nm">${p.e} ${esc(nm(p))}</span><span class="sc">${p.s}점</span></div>`).join('');
@@ -1132,9 +1176,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-start]');i
   go('play');startGame()});
 
 // 시작
-const start=()=>{const h=location.hash.slice(1);go(['home','play','guard'].includes(h)?h:'home')};
+const start=()=>{const h=location.hash.slice(1);if(['home','play','guard'].includes(h))go(h);else{history.replaceState(null,'','#home');go('home')}};
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==ui.view&&['home','play','guard'].includes(h)){stopGame();go(h)}});
 start();
+{const q=new URLSearchParams(location.search),k=(q.get('card')||'').toLowerCase();
+  if(k){history.replaceState(null,'',location.pathname+'#play');if(C.some(c=>c.k===k))cardOpen(k)}}
 }
 </script>
 </body>
