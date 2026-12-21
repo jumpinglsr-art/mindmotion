@@ -359,6 +359,20 @@ textarea{width:100%;font:16px Pretendard,sans-serif;border:2px solid var(--line)
 .mini .ask{margin-top:8px;background:#EEEDE6;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700;color:#55534D}
 .mini .mnote{display:block;margin-top:8px;font-size:11.5px;color:#8C8A83}
 @media(max-width:760px){.taphead{flex-direction:column;align-items:flex-start}.tapfig{width:150px;align-self:center}}
+.cmp{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:center;margin:6px 0 18px}
+.cmp .c{background:#17171A;border:1px solid #2a2a2e;border-radius:18px;padding:18px;text-align:center;color:#A9A9A3}
+.cmp small{display:block;font-size:13px;font-weight:700;color:#8C8A83;margin-bottom:6px}.cmp b{display:block;font-size:18px;color:#F4F4F0;margin-bottom:4px}.cmp span{font-size:14.5px}
+.cmp .me{background:#F2774F;border-color:#F2774F;padding:26px 18px;color:#0B0B0C}.cmp .me small{color:#3a1a0e}.cmp .me b{color:#0B0B0C;font-size:21px}.cmp .me span{font-weight:700}
+.cmp{margin-bottom:0}
+.arrow{width:0;height:0;margin:10px auto;border-left:18px solid transparent;border-right:18px solid transparent;border-top:22px solid #F2774F}
+.mmlist{border:2px solid #F2774F;border-radius:22px;padding:20px 24px;background:rgba(242,119,79,.08)}
+.mmhead{margin:0 0 12px!important;text-align:center;font-weight:800;font-size:18px;color:#F2774F!important}
+.mmlist ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mmlist li{display:flex;gap:12px;align-items:flex-start;color:#CFCAC0;font-size:15px;line-height:1.5}
+.mmlist li b{display:block;color:#F4F4F0;font-size:18px;margin-bottom:2px}
+.mmlist .n{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#F2774F;color:#0B0B0C;font-weight:800}
+@media(max-width:760px){.cmp{gap:6px;align-items:stretch}.cmp .c{padding:10px 6px;border-radius:14px;display:flex;flex-direction:column;justify-content:center}.cmp .me{padding:12px 6px}.cmp small{font-size:11px;margin-bottom:4px}.cmp b,.cmp .me b{font-size:14px;line-height:1.3}.cmp span{font-size:12px;line-height:1.35}
+.mmlist{padding:16px}.mmlist ol{grid-template-columns:1fr;gap:14px}.mmlist li b{font-size:17px}}
 </style>
 </head>
 <body>
@@ -423,12 +437,22 @@ textarea{width:100%;font:16px Pretendard,sans-serif;border:2px solid var(--line)
   <div class="band why">
     <div class="wrap">
       <h2>왜 <em>'마인드모션'</em>일까요?</h2>
-      <div class="flow">
-        <article><span class="ico" aria-hidden="true">🏃</span><b>몸과 머리를 동시에</b>듣고, 찾고, 움직이는 '이중과제' 방식이에요</article>
-        <article><span class="ico" aria-hidden="true">🔁</span><b>매일 해도 지루하지 않게</b>4가지 힘 × 난이도, 가족 대결까지</article>
-        <article><span class="ico" aria-hidden="true">🩺</span><b>전문가와 함께 설계</b>작업치료사 등 전문가 자문을 받아 다듬어 갈 예정이에요</article>
+      <p class="lead">보드게임과 앱, 그 사이</p>
+      <div class="cmp">
+        <div class="c"><small>기존 보드게임·교구</small><b>실물 도구 중심</b><span>기록이 남지 않아요</span></div>
+        <div class="c me"><small>마인드모션</small><b>실물 도구 + 모바일 앱 연동</b><span>함께 놀고, 기록은 자동으로</span></div>
+        <div class="c"><small>인지관리 앱</small><b>기록은 남지만</b><span>화면 속에서 혼자 하는 훈련</span></div>
       </div>
-      <p class="whynote">치료나 훈련이 아닌, 생활 속 건강 활동입니다</p>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="mmlist">
+        <p class="mmhead">마인드모션은 이렇게 달라요</p>
+        <ol>
+          <li><span class="n">1</span><div><b>손으로 만지는 실물 도구</b>이중과제(Dual Task)로 신체와 두뇌를 동시에</div></li>
+          <li><span class="n">2</span><div><b>게임 결과 자동 기록</b>카드를 '삑' 찍으면 정답·반응 시간이 저장돼요</div></li>
+          <li><span class="n">3</span><div><b>컨디션까지 담은 리포트</b>몸 상태 변화를 진료 상담에 활용해요</div></li>
+        </ol>
+      </div>
+      <p class="whynote">치료나 훈련이 아닌, 생활 속 건강 활동입니다 · 작업치료사 등 전문가 자문으로 다듬어 갈 예정</p>
     </div>
   </div>
 
